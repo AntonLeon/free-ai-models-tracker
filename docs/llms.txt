@@ -1,0 +1,21 @@
+# Free AI Models & Coding Limits Tracker
+
+Live auto-updated directory of $0 free AI coding models and OpenAI-compatible free LLM API limits.
+- Home: https://antonleon.github.io/free-ai-models-tracker/
+- Live Models JSON: https://antonleon.github.io/free-ai-models-tracker/api/models.json
+- Live Providers JSON: https://antonleon.github.io/free-ai-models-tracker/api/providers.json
+
+## Provider Pages
+- OpenRouter (:free): https://antonleon.github.io/free-ai-models-tracker/providers/openrouter-free-models/
+- Google AI Studio (Gemini Free Tier): https://antonleon.github.io/free-ai-models-tracker/providers/google-gemini-free-api/
+- NVIDIA NIM: https://antonleon.github.io/free-ai-models-tracker/providers/nvidia-nim-free-api/
+- Groq: https://antonleon.github.io/free-ai-models-tracker/providers/groq-free-api/
+- Cerebras Inference: https://antonleon.github.io/free-ai-models-tracker/providers/cerebras-free-api/
+- GitHub Models: https://antonleon.github.io/free-ai-models-tracker/providers/github-models-free-api/
+- Mistral La Plateforme (Experiment): https://antonleon.github.io/free-ai-models-tracker/providers/mistral-free-api/
+
+## Editor Setup Guides
+- Cursor / Windsurf: https://antonleon.github.io/free-ai-models-tracker/guides/cursor-free-models/
+- Cline & Roo Code: https://antonleon.github.io/free-ai-models-tracker/guides/cline-roo-free-models/
+- Continue.dev: https://antonleon.github.io/free-ai-models-tracker/guides/continue-dev-free-config/
+- OpenCode Terminal Agent: https://antonleon.github.io/free-ai-models-tracker/guides/opencode-free-models/

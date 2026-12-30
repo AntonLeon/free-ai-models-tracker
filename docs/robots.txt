@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antonleon.github.io/free-ai-models-tracker/sitemap.xml

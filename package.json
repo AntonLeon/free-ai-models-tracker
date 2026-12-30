@@ -1,0 +1,15 @@
+{
+  "name": "free-ai-models-tracker",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Live auto-updating tracker of free LLM APIs, coding models, context windows, and editor configs (OpenRouter, Gemini, NVIDIA NIM, Groq, Cerebras, GitHub Models, Mistral).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

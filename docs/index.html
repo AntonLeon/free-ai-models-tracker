@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free AI Models &amp; Coding API Limits Tracker — OpenRouter, Gemini, Groq, NVIDIA NIM (Live)</title>
+  <meta name="description" content="Live tracker of $0 OpenRouter :free coding models (up to 1M context) and 7 free OpenAI-compatible LLM APIs with latency probes, JSON API, and ready Cursor/Cline/Continue configs." />
+  <link rel="canonical" href="https://antonleon.github.io/free-ai-models-tracker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free AI Models &amp; Coding API Limits Tracker — OpenRouter, Gemini, Groq, NVIDIA NIM (Live)" />
+  <meta property="og:description" content="Live tracker of $0 OpenRouter :free coding models (up to 1M context) and 7 free OpenAI-compatible LLM APIs with latency probes, JSON API, and ready Cursor/Cline/Continue configs." />
+  <meta property="og:url" content="https://antonleon.github.io/free-ai-models-tracker/" />
+  <meta name="robots" content="index,follow" />
+  <style>
+:root {
+  --bg: #090e1a;
+  --surface: #111827;
+  --surface-2: #0f172a;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 12% 0%, rgba(16,185,129,0.09), transparent 38%),
+              radial-gradient(circle at 88% 8%, rgba(56,189,248,0.10), transparent 40%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.brand { font-weight: 800; font-size: 18px; color: #f8fafc; letter-spacing: -0.02em; }
+.brand span { color: var(--green); }
+.nav-links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #f8fafc; text-decoration: none; }
+.hero { padding: 34px 0 24px; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: #6ee7b7; background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.35); border-radius: 999px; padding: 4px 12px;
+}
+h1 { margin: 14px 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.14; color: #f8fafc; letter-spacing: -0.025em; }
+.lead { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 24px 0 28px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.kpi .val { font-size: 28px; font-weight: 800; color: #f8fafc; }
+.kpi .lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 34px 0 14px; flex-wrap: wrap; }
+h2 { margin: 0; font-size: 22px; color: #f8fafc; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+input.search {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  padding: 9px 14px; border-radius: 10px; font-size: 14px; min-width: 260px; flex: 1;
+}
+.btn {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn.active, .btn.primary { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.5); color: #e0f2fe; }
+.btn.green { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.55); color: #d1fae5; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 14px; text-align: left; border-top: 1px solid var(--border); }
+th { border-top: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }
+code.mid { background: var(--surface-2); border: 1px solid var(--border); padding: 3px 8px; border-radius: 7px; color: #7dd3fc; font-size: 13px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tag-code { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+.tag-gen { background: rgba(148,163,184,0.15); color: #cbd5e1; }
+.status-online { color: #6ee7b7; font-weight: 700; }
+.status-rate_limited { color: #fcd34d; font-weight: 700; }
+.status-degraded, .status-unreachable { color: #fca5a5; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 17px; color: #f8fafc; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); }
+.card-foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow-x: auto; font-size: 13px; color: #cbd5e1; margin: 10px 0 0;
+}
+.cta-strip {
+  margin-top: 38px; background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.12));
+  border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
+}
+footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Free AI Models & Coding Limits Tracker","description":"Live auto-updated directory of free AI coding models and OpenAI-compatible free LLM API tiers.","url":"https://antonleon.github.io/free-ai-models-tracker/","dateModified":"2026-12-30T21:34:26.069Z","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://antonleon.github.io/free-ai-models-tracker/api/models.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://antonleon.github.io/free-ai-models-tracker/api/providers.json"}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">Free<span>AI</span> Radar</a>
+      <div class="nav-links">
+        <a href="./index.html#models">Live Models</a>
+        <a href="./index.html#providers">7 Free APIs</a>
+        <a href="./index.html#configs">Editor Configs</a>
+        <a href="./api/models.json">JSON API</a>
+        <a href="https://github.com/AntonLeon/skillguard" target="_blank" rel="noopener">SkillGuard</a>
+      </div>
+    </nav>
+    
+    <header class="hero">
+      <span class="pill">Live Auto-Updated • 2026-12-30 21:34 UTC</span>
+      <h1>Free AI Models & Coding API Limits Tracker</h1>
+      <p class="lead">Real-time directory of $0 OpenRouter <code>:free</code> models and 7 OpenAI-compatible free LLM APIs (Google Gemini, NVIDIA NIM, Groq, Cerebras, GitHub Models, Mistral) with live endpoint latency and copy-paste editor configs.</p>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="val">18</div><div class="lbl">OpenRouter :free models live</div></div>
+      <div class="kpi"><div class="val">11</div><div class="lbl">Coding & agent-ready models</div></div>
+      <div class="kpi"><div class="val">7/7</div><div class="lbl">Free API providers online</div></div>
+      <div class="kpi"><div class="val">1M</div><div class="lbl">Largest free context window</div></div>
+    </section>
+
+    <section id="models">
+      <div class="section-head">
+        <h2>Live OpenRouter :free Models ($0 / 1M tokens)</h2>
+        <span style="font-size:13px;color:var(--muted)">Updated 2026-12-30T21:34:26.069Z</span>
+      </div>
+      <div class="controls">
+        <input class="search" id="modelSearch" type="search" placeholder="Filter by model ID, vendor, or modality (e.g. glm, nemotron, gemma, image)..." oninput="filterModels()" />
+        <button class="btn active" id="btnAll" onclick="setMode('all')">All (18)</button>
+        <button class="btn" id="btnCode" onclick="setMode('coding')">Coding Only (11)</button>
+      </div>
+      <div class="table-wrap">
+        <table id="modelsTable">
+          <thead><tr><th>Model ID</th><th>Context</th><th>Focus</th><th>Modality</th><th>Action</th></tr></thead>
+          <tbody>
+      <tr data-coding="1" data-search="particle-ai/particle-1:free particle ai: particle-1 (free) text+image-&gt;text">
+        <td>
+          <code class="mid">particle-ai/particle-1:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Particle AI: Particle-1 (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('particle-ai/particle-1:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="prime-intellect/intellect-4:free prime intellect: intellect-4 (free) text-&gt;text">
+        <td>
+          <code class="mid">prime-intellect/intellect-4:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Prime Intellect: INTELLECT-4 (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('prime-intellect/intellect-4:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="z-ai/glm-5.3:free z.ai: glm 5.3 (free) text-&gt;text">
+        <td>
+          <code class="mid">z-ai/glm-5.3:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Z.ai: GLM 5.3 (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('z-ai/glm-5.3:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="nvidia/nemotron-3-ultra-550b-a55b:free nvidia: nemotron 3 ultra (free) text-&gt;text">
+        <td>
+          <code class="mid">nvidia/nemotron-3-ultra-550b-a55b:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">NVIDIA: Nemotron 3 Ultra (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('nvidia/nemotron-3-ultra-550b-a55b:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="nvidia/nemotron-3.5-lightning:free nvidia: nemotron 3.5 lightning (free) text-&gt;text">
+        <td>
+          <code class="mid">nvidia/nemotron-3.5-lightning:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">NVIDIA: Nemotron 3.5 Lightning (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('nvidia/nemotron-3.5-lightning:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="nvidia/nemotron-3.5-super-vl:free nvidia: nemotron 3.5 super vl (free) text+image+video-&gt;text">
+        <td>
+          <code class="mid">nvidia/nemotron-3.5-super-vl:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">NVIDIA: Nemotron 3.5 Super VL (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image+video-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('nvidia/nemotron-3.5-super-vl:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="scaledown/toolcall:free scaledown: toolcall (free) text-&gt;text">
+        <td>
+          <code class="mid">scaledown/toolcall:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">ScaleDown: Toolcall (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('scaledown/toolcall:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="google/gemma-4-26b-a4b-it:free google: gemma 4 26b a4b  (free) text+image+video-&gt;text">
+        <td>
+          <code class="mid">google/gemma-4-26b-a4b-it:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Google: Gemma 4 26B A4B  (free)</div>
+        </td>
+        <td><strong>262K</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image+video-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('google/gemma-4-26b-a4b-it:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="google/gemma-4-31b-it:free google: gemma 4 31b (free) text+image+video-&gt;text">
+        <td>
+          <code class="mid">google/gemma-4-31b-it:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Google: Gemma 4 31B (free)</div>
+        </td>
+        <td><strong>262K</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image+video-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('google/gemma-4-31b-it:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="recursive/flint-v1.1:free recursive: flint 1.1 (free) text-&gt;text">
+        <td>
+          <code class="mid">recursive/flint-v1.1:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Recursive: Flint 1.1 (free)</div>
+        </td>
+        <td><strong>262K</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('recursive/flint-v1.1:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="1" data-search="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free nvidia: nemotron 3 nano omni (free) text+image+audio+video-&gt;text">
+        <td>
+          <code class="mid">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">NVIDIA: Nemotron 3 Nano Omni (free)</div>
+        </td>
+        <td><strong>256K</strong></td>
+        <td><span class="tag tag-code">Coding / Agent</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image+audio+video-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="~z-ai/glm-latest:free z.ai: glm latest (free) text-&gt;text">
+        <td>
+          <code class="mid">~z-ai/glm-latest:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Z.ai: GLM Latest (free)</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('~z-ai/glm-latest:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="google/lyria-3-clip-preview google: lyria 3 clip preview text+image-&gt;text+audio">
+        <td>
+          <code class="mid">google/lyria-3-clip-preview</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Google: Lyria 3 Clip Preview</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image-&gt;text+audio</td>
+        <td>
+          <button class="btn" onclick="copyText('google/lyria-3-clip-preview', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="google/lyria-3-pro-preview google: lyria 3 pro preview text+image-&gt;text+audio">
+        <td>
+          <code class="mid">google/lyria-3-pro-preview</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Google: Lyria 3 Pro Preview</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image-&gt;text+audio</td>
+        <td>
+          <button class="btn" onclick="copyText('google/lyria-3-pro-preview', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="google/lyria-4 google: lyria 4 text+audio-&gt;text+audio">
+        <td>
+          <code class="mid">google/lyria-4</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Google: Lyria 4</div>
+        </td>
+        <td><strong>1M</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+audio-&gt;text+audio</td>
+        <td>
+          <button class="btn" onclick="copyText('google/lyria-4', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="~recursive/flint-latest:free recursive: flint latest (free) text-&gt;text">
+        <td>
+          <code class="mid">~recursive/flint-latest:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Recursive: Flint Latest (free)</div>
+        </td>
+        <td><strong>262K</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('~recursive/flint-latest:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="liquid/lfm-3-1.7b:free liquidai: lfm3-1.7b (free) text-&gt;text">
+        <td>
+          <code class="mid">liquid/lfm-3-1.7b:free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">LiquidAI: LFM3-1.7B (free)</div>
+        </td>
+        <td><strong>262K</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('liquid/lfm-3-1.7b:free', this)">Copy ID</button>
+        </td>
+      </tr>
+
+      <tr data-coding="0" data-search="openrouter/free free models router text+image-&gt;text">
+        <td>
+          <code class="mid">openrouter/free</code>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Free Models Router</div>
+        </td>
+        <td><strong>200K</strong></td>
+        <td><span class="tag tag-gen">General</span></td>
+        <td style="font-size:12px;color:var(--muted)">text+image-&gt;text</td>
+        <td>
+          <button class="btn" onclick="copyText('openrouter/free', this)">Copy ID</button>
+        </td>
+      </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="providers">
+      <div class="section-head">
+        <h2>7 Free OpenAI-Compatible LLM API Providers</h2>
+        <a href="./api/providers.json">JSON feed →</a>
+      </div>
+      <div class="grid">
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/openrouter-free-models/">OpenRouter (:free)</a></h3>
+          <span class="status-online">● online (188ms)</span>
+        </div>
+        <p>$0/1M tokens on :free endpoints; dynamic RPM/RPD caps; no credit card required to start.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Single OpenAI-compatible key unlocking 15+ free models including 1M-context coding models.</p>
+        <div class="card-foot">
+          <a href="./providers/openrouter-free-models/">Setup & Limits →</a>
+          <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/google-gemini-free-api/">Google AI Studio (Gemini Free Tier)</a></h3>
+          <span class="status-online">● online (1470ms)</span>
+        </div>
+        <p>Generous free RPM/RPD quotas on Gemini Flash models with 1M token context window.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Long-context repository analysis, multimodal screenshots/PDFs, and fast agentic edits.</p>
+        <div class="card-foot">
+          <a href="./providers/google-gemini-free-api/">Setup & Limits →</a>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/nvidia-nim-free-api/">NVIDIA NIM</a></h3>
+          <span class="status-online">● online (1692ms)</span>
+        </div>
+        <p>Free developer starter credits for prototyping with large hosted open-weights models.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Running large open-weights models (Nemotron, DeepSeek, Qwen) without local GPUs.</p>
+        <div class="card-foot">
+          <a href="./providers/nvidia-nim-free-api/">Setup & Limits →</a>
+          <a href="https://build.nvidia.com/" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/groq-free-api/">Groq</a></h3>
+          <span class="status-online">● online (1749ms)</span>
+        </div>
+        <p>Free developer tier with daily token/request quotas and sub-second response times.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Ultra-low-latency chat, inline edits, and code autocomplete.</p>
+        <div class="card-foot">
+          <a href="./providers/groq-free-api/">Setup & Limits →</a>
+          <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/cerebras-free-api/">Cerebras Inference</a></h3>
+          <span class="status-online">● online (1714ms)</span>
+        </div>
+        <p>Free developer quota with high daily token allowance and wafer-scale inference speed.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Instant refactoring loops, test generation, and fast autocomplete.</p>
+        <div class="card-foot">
+          <a href="./providers/cerebras-free-api/">Setup & Limits →</a>
+          <a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/github-models-free-api/">GitHub Models</a></h3>
+          <span class="status-online">● online (1636ms)</span>
+        </div>
+        <p>Free prototyping tier included with GitHub accounts via read-only PAT.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Zero extra signups — test GPT, DeepSeek, and Llama models with your GitHub token.</p>
+        <div class="card-foot">
+          <a href="./providers/github-models-free-api/">Setup & Limits →</a>
+          <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h3><a href="./providers/mistral-free-api/">Mistral La Plateforme (Experiment)</a></h3>
+          <span class="status-online">● online (2055ms)</span>
+        </div>
+        <p>Free Experiment plan (requires phone verification) with strict RPS limit and generous monthly tokens.</p>
+        <p style="font-size:13px"><strong style="color:#e2e8f0">Best for:</strong> Dedicated code completion (Codestral) and lightweight software engineering agents (Devstral).</p>
+        <div class="card-foot">
+          <a href="./providers/mistral-free-api/">Setup & Limits →</a>
+          <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener">Get Free Key ↗</a>
+        </div>
+      </article></div>
+    </section>
+
+    <section id="configs">
+      <div class="section-head">
+        <h2>Ready-to-Use Editor Configs (Auto-Populated)</h2>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="tab-continue" onclick="showCfg('continue')">Continue.dev (YAML)</button>
+        <button class="btn" id="tab-cline" onclick="showCfg('cline')">Cline / Roo Code</button>
+        <button class="btn" id="tab-cursor" onclick="showCfg('cursor')">Cursor / Windsurf</button>
+        <button class="btn" id="tab-opencode" onclick="showCfg('opencode')">OpenCode</button>
+        <button class="btn green" onclick="copyCurrentCfg(this)">Copy Config</button>
+      </div>
+      <pre id="cfgBox"># ~/.continue/config.yaml — Auto-updated by Free AI Models Tracker
+name: Free AI Coding Stack
+version: 1.0.0
+schema: v1
+models:
+  - name: &quot;Particle AI: Particle-1 (free) [1M]&quot;
+    provider: openrouter
+    model: &quot;particle-ai/particle-1:free&quot;
+    apiKey: &quot;YOUR_OPENROUTER_API_KEY&quot;
+    roles: [chat, edit, apply]
+  - name: &quot;Prime Intellect: INTELLECT-4 (free) [1M]&quot;
+    provider: openrouter
+    model: &quot;prime-intellect/intellect-4:free&quot;
+    apiKey: &quot;YOUR_OPENROUTER_API_KEY&quot;
+    roles: [chat, edit, apply]
+  - name: &quot;Z.ai: GLM 5.3 (free) [1M]&quot;
+    provider: openrouter
+    model: &quot;z-ai/glm-5.3:free&quot;
+    apiKey: &quot;YOUR_OPENROUTER_API_KEY&quot;
+    roles: [chat, edit, apply]
+  - name: &quot;NVIDIA: Nemotron 3 Ultra (free) [1M]&quot;
+    provider: openrouter
+    model: &quot;nvidia/nemotron-3-ultra-550b-a55b:free&quot;
+    apiKey: &quot;YOUR_OPENROUTER_API_KEY&quot;
+    roles: [chat, edit, apply]
+  - name: &quot;NVIDIA: Nemotron 3.5 Lightning (free) [1M]&quot;
+    provider: openrouter
+    model: &quot;nvidia/nemotron-3.5-lightning:free&quot;
+    apiKey: &quot;YOUR_OPENROUTER_API_KEY&quot;
+    roles: [chat, edit, apply]
+  - name: &quot;Gemini 2.5 Flash (Google AI Studio Free)&quot;
+    provider: openai
+    apiBase: &quot;https://generativelanguage.googleapis.com/v1beta/openai/&quot;
+    model: &quot;gemini-2.5-flash&quot;
+    apiKey: &quot;YOUR_GEMINI_API_KEY&quot;
+    roles: [chat, edit]</pre>
+      <div class="grid" style="margin-top:18px">
+    <article class="card">
+      <h3><a href="./guides/cursor-free-models/">Cursor / Windsurf</a></h3>
+      <p>Step-by-step guide to adding free 1M-context coding models to Cursor via Override OpenAI Base URL using live verified OpenRouter :free IDs.</p>
+      <div class="card-foot"><a href="./guides/cursor-free-models/">Copy Live Config →</a></div>
+    </article>
+
+    <article class="card">
+      <h3><a href="./guides/cline-roo-free-models/">Cline &amp; Roo Code</a></h3>
+      <p>Top free coding models with 256K-1M context windows for Cline and Roo Code in VS Code, with ready JSON profile and fallback routing.</p>
+      <div class="card-foot"><a href="./guides/cline-roo-free-models/">Copy Live Config →</a></div>
+    </article>
+
+    <article class="card">
+      <h3><a href="./guides/continue-dev-free-config/">Continue.dev</a></h3>
+      <p>Copy-paste ready ~/.continue/config.yaml combining free 1M-context OpenRouter coding models, Gemini Flash, and fast Groq autocomplete.</p>
+      <div class="card-foot"><a href="./guides/continue-dev-free-config/">Copy Live Config →</a></div>
+    </article>
+
+    <article class="card">
+      <h3><a href="./guides/opencode-free-models/">OpenCode Terminal Agent</a></h3>
+      <p>Auto-updated opencode.json configuration using free 1M-context OpenRouter coding models with environment variable key loading.</p>
+      <div class="card-foot"><a href="./guides/opencode-free-models/">Copy Live Config →</a></div>
+    </article></div>
+    </section>
+
+    
+  <section class="cta-strip" aria-label="Developer tools and alerts">
+    <div class="card" style="background:rgba(15,23,42,0.8)">
+      <h3>⚡ Instant Alerts & Weekly Starter Pack</h3>
+      <p>Get notified the moment a new :free coding model drops or gets removed — plus hourly downloadable configs for Cursor, Cline, Continue, and OpenCode.</p>
+      <div class="card-foot">
+        <a class="btn green" href="https://vk.ru/vaibkod_daily?w=donut_payment-244624120&amp;levelId=4066" target="_blank" rel="noopener">Open Pro Radar (VK Donut)</a>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(15,23,42,0.8)">
+      <h3>🛡️ Audit AI Skills & MCP Before Installing</h3>
+      <p>Scan third-party SKILL.md and mcp.json files for hidden affiliate links, .env leaks, RCE, and prompt injection with SkillGuard (CLI + VS Code/Cursor .vsix).</p>
+      <div class="card-foot">
+        <a class="btn primary" href="https://github.com/AntonLeon/skillguard" target="_blank" rel="noopener">Free on GitHub</a>
+        <a href="https://vk.ru/market/product/skillguard-pro-pack-audit-bezopasnosti-ii-skillov-i-mcp-244624120-19477033" target="_blank" rel="noopener">Pro Pack →</a>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(15,23,42,0.8)">
+      <h3>🤖 Run Your Own Auto-Channel Engine</h3>
+      <p>Turn RSS, Hacker News, and GitHub Releases into a self-running VK + Telegram digest with built-in VK Donut monetization (Docker + Python, ~$2/mo LLM cost).</p>
+      <div class="card-foot">
+        <a class="btn primary" href="https://vk.ru/market/product/ai-channel-engine-ii-dvizhok-dlya-vk-i-telegram-244624120-19476909" target="_blank" rel="noopener">AI Channel Engine →</a>
+      </div>
+    </div>
+  </section>
+
+    <script>
+      let filterMode = "all";
+      const CFGS = {"continueYaml":"# ~/.continue/config.yaml — Auto-updated by Free AI Models Tracker\nname: Free AI Coding Stack\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: \"Particle AI: Particle-1 (free) [1M]\"\n    provider: openrouter\n    model: \"particle-ai/particle-1:free\"\n    apiKey: \"YOUR_OPENROUTER_API_KEY\"\n    roles: [chat, edit, apply]\n  - name: \"Prime Intellect: INTELLECT-4 (free) [1M]\"\n    provider: openrouter\n    model: \"prime-intellect/intellect-4:free\"\n    apiKey: \"YOUR_OPENROUTER_API_KEY\"\n    roles: [chat, edit, apply]\n  - name: \"Z.ai: GLM 5.3 (free) [1M]\"\n    provider: openrouter\n    model: \"z-ai/glm-5.3:free\"\n    apiKey: \"YOUR_OPENROUTER_API_KEY\"\n    roles: [chat, edit, apply]\n  - name: \"NVIDIA: Nemotron 3 Ultra (free) [1M]\"\n    provider: openrouter\n    model: \"nvidia/nemotron-3-ultra-550b-a55b:free\"\n    apiKey: \"YOUR_OPENROUTER_API_KEY\"\n    roles: [chat, edit, apply]\n  - name: \"NVIDIA: Nemotron 3.5 Lightning (free) [1M]\"\n    provider: openrouter\n    model: \"nvidia/nemotron-3.5-lightning:free\"\n    apiKey: \"YOUR_OPENROUTER_API_KEY\"\n    roles: [chat, edit, apply]\n  - name: \"Gemini 2.5 Flash (Google AI Studio Free)\"\n    provider: openai\n    apiBase: \"https://generativelanguage.googleapis.com/v1beta/openai/\"\n    model: \"gemini-2.5-flash\"\n    apiKey: \"YOUR_GEMINI_API_KEY\"\n    roles: [chat, edit]","clineJson":"{\n  \"apiProvider\": \"openrouter\",\n  \"openRouterApiKey\": \"YOUR_OPENROUTER_API_KEY\",\n  \"openRouterModelId\": \"particle-ai/particle-1:free\",\n  \"fallbackModels\": [\n    \"prime-intellect/intellect-4:free\",\n    \"z-ai/glm-5.3:free\",\n    \"nvidia/nemotron-3-ultra-550b-a55b:free\",\n    \"nvidia/nemotron-3.5-lightning:free\",\n    \"openrouter/free\"\n  ]\n}","cursorJson":"{\n  \"overrideOpenAIBaseUrl\": \"https://openrouter.ai/api/v1\",\n  \"apiKey\": \"YOUR_OPENROUTER_API_KEY\",\n  \"customModels\": [\n    \"particle-ai/particle-1:free\",\n    \"prime-intellect/intellect-4:free\",\n    \"z-ai/glm-5.3:free\",\n    \"nvidia/nemotron-3-ultra-550b-a55b:free\",\n    \"nvidia/nemotron-3.5-lightning:free\",\n    \"openrouter/free\"\n  ]\n}","opencodeJson":"{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"model\": \"openrouter/particle-ai/particle-1:free\",\n  \"provider\": {\n    \"openrouter\": {\n      \"options\": {\n        \"apiKey\": \"{env:OPENROUTER_API_KEY}\"\n      },\n      \"models\": {\n        \"particle-ai/particle-1:free\": {\n          \"name\": \"Particle AI: Particle-1 (free)\",\n          \"limit\": {\n            \"context\": 1048576\n          }\n        },\n        \"prime-intellect/intellect-4:free\": {\n          \"name\": \"Prime Intellect: INTELLECT-4 (free)\",\n          \"limit\": {\n            \"context\": 1048576\n          }\n        },\n        \"z-ai/glm-5.3:free\": {\n          \"name\": \"Z.ai: GLM 5.3 (free)\",\n          \"limit\": {\n            \"context\": 1048576\n          }\n        },\n        \"nvidia/nemotron-3-ultra-550b-a55b:free\": {\n          \"name\": \"NVIDIA: Nemotron 3 Ultra (free)\",\n          \"limit\": {\n            \"context\": 1000000\n          }\n        },\n        \"nvidia/nemotron-3.5-lightning:free\": {\n          \"name\": \"NVIDIA: Nemotron 3.5 Lightning (free)\",\n          \"limit\": {\n            \"context\": 1000000\n          }\n        }\n      }\n    }\n  }\n}"};
+      let currentCfgKey = "continueYaml";
+      function setMode(mode) {
+        filterMode = mode;
+        document.getElementById("btnAll").classList.toggle("active", mode === "all");
+        document.getElementById("btnCode").classList.toggle("active", mode === "coding");
+        filterModels();
+      }
+      function filterModels() {
+        const q = (document.getElementById("modelSearch").value || "").toLowerCase().trim();
+        for (const tr of document.querySelectorAll("#modelsTable tbody tr")) {
+          const matchMode = filterMode === "all" || tr.dataset.coding === "1";
+          const matchQ = !q || tr.dataset.search.includes(q);
+          tr.style.display = matchMode && matchQ ? "" : "none";
+        }
+      }
+      function showCfg(key) {
+        const map = { continue: "continueYaml", cline: "clineJson", cursor: "cursorJson", opencode: "opencodeJson" };
+        currentCfgKey = map[key] || "continueYaml";
+        document.getElementById("cfgBox").textContent = CFGS[currentCfgKey];
+        for (const k of ["continue", "cline", "cursor", "opencode"]) {
+          document.getElementById("tab-" + k).classList.toggle("active", k === key);
+        }
+      }
+      function copyCurrentCfg(btn) { copyText(CFGS[currentCfgKey], btn); }
+    </script>
+    <footer>
+      <div>Auto-updated every 6 hours via GitHub Actions • Zero ads • Public JSON API</div>
+      <div>
+        <a href="./api/models.json">models.json</a> ·
+        <a href="./api/providers.json">providers.json</a> ·
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/AntonLeon/free-ai-models-tracker" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard?.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    }
+  </script>
+</body>
+</html>

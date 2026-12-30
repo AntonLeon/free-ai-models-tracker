@@ -1,0 +1,166 @@
+{
+  "updated_at": "2026-12-30T21:34:26.069Z",
+  "total": 7,
+  "providers": [
+    {
+      "id": "openrouter",
+      "slug": "openrouter-free-models",
+      "name": "OpenRouter (:free)",
+      "seoTitle": "OpenRouter Free Models List & API Limits (Live Updated)",
+      "seoDescription": "Live list of all $0 OpenRouter :free coding models, context windows up to 1M tokens, rate limits, and copy-paste configs for Cursor, Cline, and Continue.",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "probeUrl": "https://openrouter.ai/api/v1/models",
+      "keysUrl": "https://openrouter.ai/keys",
+      "envVar": "OPENROUTER_API_KEY",
+      "freeTierSummary": "$0/1M tokens on :free endpoints; dynamic RPM/RPD caps; no credit card required to start.",
+      "bestFor": "Single OpenAI-compatible key unlocking 15+ free models including 1M-context coding models.",
+      "recommendedModels": [
+        "openrouter/free"
+      ],
+      "caveats": "Providers may rotate or remove :free models without notice; prompts on free tiers may be logged depending on provider privacy settings.",
+      "probe": {
+        "status": "online",
+        "httpCode": 200,
+        "latencyMs": 188
+      }
+    },
+    {
+      "id": "google_ai_studio",
+      "slug": "google-gemini-free-api",
+      "name": "Google AI Studio (Gemini Free Tier)",
+      "seoTitle": "Google Gemini Free API Limits & OpenAI-Compatible Setup",
+      "seoDescription": "Current Google AI Studio free tier limits, OpenAI-compatible endpoint URL, and ready configs for Gemini 2.5 Flash and Pro in coding editors.",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "probeUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+      "keysUrl": "https://aistudio.google.com/apikey",
+      "envVar": "GEMINI_API_KEY",
+      "freeTierSummary": "Generous free RPM/RPD quotas on Gemini Flash models with 1M token context window.",
+      "bestFor": "Long-context repository analysis, multimodal screenshots/PDFs, and fast agentic edits.",
+      "recommendedModels": [
+        "gemini-2.5-flash",
+        "gemini-2.5-pro"
+      ],
+      "caveats": "Free tier inputs/outputs can be used by Google to improve models; switch to paid tier for confidential codebases.",
+      "probe": {
+        "status": "online",
+        "httpCode": 403,
+        "latencyMs": 1470
+      }
+    },
+    {
+      "id": "nvidia_nim",
+      "slug": "nvidia-nim-free-api",
+      "name": "NVIDIA NIM",
+      "seoTitle": "NVIDIA NIM Free API Models & Developer Credits Setup",
+      "seoDescription": "How to connect NVIDIA NIM free developer API to Cursor, Cline, and Continue with OpenAI-compatible Nemotron, DeepSeek, and Qwen endpoints.",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "probeUrl": "https://integrate.api.nvidia.com/v1/models",
+      "keysUrl": "https://build.nvidia.com/",
+      "envVar": "NVIDIA_API_KEY",
+      "freeTierSummary": "Free developer starter credits for prototyping with large hosted open-weights models.",
+      "bestFor": "Running large open-weights models (Nemotron, DeepSeek, Qwen) without local GPUs.",
+      "recommendedModels": [
+        "nvidia/nemotron-3.5-super-vl-120b-a55b",
+        "deepseek-ai/deepseek-v3.2"
+      ],
+      "caveats": "Large models can show higher cold-start latency during peak traffic.",
+      "probe": {
+        "status": "online",
+        "httpCode": 200,
+        "latencyMs": 1692
+      }
+    },
+    {
+      "id": "groq",
+      "slug": "groq-free-api",
+      "name": "Groq",
+      "seoTitle": "Groq Free API Rate Limits & Ultra-Fast Coding Models",
+      "seoDescription": "Live status, token-per-minute limits, and OpenAI-compatible configuration for Groq free LPU inference (Llama 3.3 70B, Qwen3).",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "probeUrl": "https://api.groq.com/openai/v1/models",
+      "keysUrl": "https://console.groq.com/keys",
+      "envVar": "GROQ_API_KEY",
+      "freeTierSummary": "Free developer tier with daily token/request quotas and sub-second response times.",
+      "bestFor": "Ultra-low-latency chat, inline edits, and code autocomplete.",
+      "recommendedModels": [
+        "llama-3.3-70b-versatile",
+        "qwen/qwen3-32b"
+      ],
+      "caveats": "Strict tokens-per-minute (TPM) cap on free tier makes very large multi-file prompts hit 429.",
+      "probe": {
+        "status": "online",
+        "httpCode": 401,
+        "latencyMs": 1749
+      }
+    },
+    {
+      "id": "cerebras",
+      "slug": "cerebras-free-api",
+      "name": "Cerebras Inference",
+      "seoTitle": "Cerebras Free API Limits & High-Speed Coding Inference",
+      "seoDescription": "Connect Cerebras free inference tier to your coding editor for 1000+ tok/s generation speed with OpenAI-compatible endpoints.",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "probeUrl": "https://api.cerebras.ai/v1/models",
+      "keysUrl": "https://cloud.cerebras.ai/",
+      "envVar": "CEREBRAS_API_KEY",
+      "freeTierSummary": "Free developer quota with high daily token allowance and wafer-scale inference speed.",
+      "bestFor": "Instant refactoring loops, test generation, and fast autocomplete.",
+      "recommendedModels": [
+        "llama-3.3-70b",
+        "qwen-3-32b"
+      ],
+      "caveats": "Smaller model catalog compared to aggregators like OpenRouter.",
+      "probe": {
+        "status": "online",
+        "httpCode": 403,
+        "latencyMs": 1714
+      }
+    },
+    {
+      "id": "github_models",
+      "slug": "github-models-free-api",
+      "name": "GitHub Models",
+      "seoTitle": "GitHub Models Free API Limits & PAT Configuration Guide",
+      "seoDescription": "Use your existing GitHub Personal Access Token to call free AI models via models.github.ai/inference with OpenAI SDK compatibility.",
+      "baseUrl": "https://models.github.ai/inference",
+      "probeUrl": "https://models.github.ai/catalog/models",
+      "keysUrl": "https://github.com/settings/tokens",
+      "envVar": "GITHUB_TOKEN",
+      "freeTierSummary": "Free prototyping tier included with GitHub accounts via read-only PAT.",
+      "bestFor": "Zero extra signups — test GPT, DeepSeek, and Llama models with your GitHub token.",
+      "recommendedModels": [
+        "openai/gpt-4.1-mini",
+        "deepseek/DeepSeek-R1"
+      ],
+      "caveats": "Low RPM/RPD and smaller input context limits meant for prototyping, not heavy production.",
+      "probe": {
+        "status": "online",
+        "httpCode": 200,
+        "latencyMs": 1636
+      }
+    },
+    {
+      "id": "mistral",
+      "slug": "mistral-free-api",
+      "name": "Mistral La Plateforme (Experiment)",
+      "seoTitle": "Mistral Free API (Codestral & Devstral) Experiment Plan Guide",
+      "seoDescription": "Set up Mistral La Plateforme free Experiment tier for Codestral autocomplete and Devstral coding agents with live endpoint status.",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "probeUrl": "https://api.mistral.ai/v1/models",
+      "keysUrl": "https://console.mistral.ai/api-keys/",
+      "envVar": "MISTRAL_API_KEY",
+      "freeTierSummary": "Free Experiment plan (requires phone verification) with strict RPS limit and generous monthly tokens.",
+      "bestFor": "Dedicated code completion (Codestral) and lightweight software engineering agents (Devstral).",
+      "recommendedModels": [
+        "codestral-latest",
+        "devstral-small-latest"
+      ],
+      "caveats": "Experiment plan permits data usage for training and enforces low requests-per-second limits.",
+      "probe": {
+        "status": "online",
+        "httpCode": 401,
+        "latencyMs": 2055
+      }
+    }
+  ]
+}
