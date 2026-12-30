@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T21:34:26.069Z",
+  "updated_at": "2026-12-30T23:23:03.588Z",
   "total": 7,
   "providers": [
     {
@@ -21,7 +21,7 @@
       "probe": {
         "status": "online",
         "httpCode": 200,
-        "latencyMs": 188
+        "latencyMs": 29
       }
     },
     {
@@ -44,7 +44,7 @@
       "probe": {
         "status": "online",
         "httpCode": 403,
-        "latencyMs": 1470
+        "latencyMs": 49
       }
     },
     {
@@ -67,7 +67,7 @@
       "probe": {
         "status": "online",
         "httpCode": 200,
-        "latencyMs": 1692
+        "latencyMs": 92
       }
     },
     {
@@ -90,7 +90,7 @@
       "probe": {
         "status": "online",
         "httpCode": 401,
-        "latencyMs": 1749
+        "latencyMs": 113
       }
     },
     {
@@ -113,7 +113,7 @@
       "probe": {
         "status": "online",
         "httpCode": 403,
-        "latencyMs": 1714
+        "latencyMs": 90
       }
     },
     {
@@ -136,7 +136,7 @@
       "probe": {
         "status": "online",
         "httpCode": 200,
-        "latencyMs": 1636
+        "latencyMs": 128
       }
     },
     {
@@ -159,7 +159,7 @@
       "probe": {
         "status": "online",
         "httpCode": 401,
-        "latencyMs": 2055
+        "latencyMs": 278
       }
     }
   ]
